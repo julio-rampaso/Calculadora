@@ -1,45 +1,42 @@
-import java.util.Scanner;
+import javax.swing.JOptionPane;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner leitor = new Scanner(System.in);
-        
-        System.out.println("Bem-vindo a sua calculadora basica!");
-
-        System.out.print("Digite o primeiro número: ");
-        double numero1 = leitor.nextDouble();
-        
-        System.out.print("Digite o segundo número: ");
-        double numero2 = leitor.nextDouble();
-        
-        System.out.print("Digite a operação (+, -, *, /): ");
-        String operacao = leitor.next();
-        
+        // Ignorar args para evitar aviso
+        if (args.length > 0) {}
+        String input1 = JOptionPane.showInputDialog("Digite o primeiro número: \n");
+        if (input1 == null) return;// se o usuário cancelar, sai do progama
+        double n1 = Double.parseDouble(input1);
+        String input2 = JOptionPane.showInputDialog("Digite o segundo número");
+        if (input2 == null) return; // se o usuário cancelar, sai do progama
+        double n2 = Double.parseDouble(input2);
+        String op = JOptionPane.showInputDialog("Escolha o operador (+, -, /, *): ");
+        if (op == null) return; // se o usuário cancelar, sai do progama
         double resultado = 0;
-        switch(operacao) {
+        switch(op)  {
             case "+":
-                resultado = numero1 + numero2;
+                resultado = n1 + n2;
                 break;
             case "-":
-                resultado = numero1 - numero2;
+                resultado = n1 - n2;
                 break;
             case "*":
-                resultado = numero1 * numero2;
+                resultado = n1 * n2;
                 break;
             case "/":
-                if (numero2 != 0) {
-                    resultado = numero1 / numero2;
+                if (n2 != 0) {
+                    resultado = n1 / n2;
                 } else {
-                    System.out.println("Erro: Divisão por zero!");
+                    JOptionPane.showMessageDialog(null, "Erro: Divisão por zero!");
                     return;
                 }
                 break;
             default:
-                System.out.println("Operação inválida!");
-                return;
+                JOptionPane.showMessageDialog(null, "Operação Inválida!");
+                break;
+
         }
-        
-        System.out.println("Resultado: " + numero1 + " " + operacao + " " + numero2 + " = " + resultado);
-        leitor.close();
+
+        JOptionPane.showMessageDialog(null, "Resultado: " + n1 + " " + op + " " + n2 + " = " + resultado);
     }
 }
